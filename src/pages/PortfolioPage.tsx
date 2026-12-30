@@ -251,6 +251,7 @@ export function PortfolioPage({
                 src={activeProject.imageUrl}
                 alt={activeProject.title}
                 fallbackLabel={activeProject.title}
+                priority
                 className="aspect-[16/10] w-full"
               />
 

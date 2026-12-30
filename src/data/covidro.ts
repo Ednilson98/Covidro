@@ -122,12 +122,12 @@ export const GLASS_PRESETS: GlassPreset[] = [
 ];
 
 export const ASSETS = {
-  logo: '/assets/aistudio/1798607938173_7f6fe9a6.png',
-  showerBox: '/src/assets/images/portfolio_shower_box_1798555964054.jpg',
-  staircaseRailing: '/src/assets/images/portfolio_staircase_railing_1798555964953.jpg',
-  ledMirror: '/src/assets/images/portfolio_led_mirror_1798555965713.jpg',
-  facadeGlass: '/src/assets/images/portfolio_facade_glass_1798555965010.jpg',
-  workshopCraft: '/src/assets/images/workshop_glass_craft_1798555966614.jpg',
+  logo: '/assets/optimized/covidro-logo.webp',
+  showerBox: '/assets/optimized/portfolio_shower_box.webp',
+  staircaseRailing: '/assets/optimized/portfolio_staircase_railing.webp',
+  ledMirror: '/assets/optimized/portfolio_led_mirror.webp',
+  facadeGlass: '/assets/optimized/portfolio_facade_glass.webp',
+  workshopCraft: '/assets/optimized/workshop_glass_craft.webp',
 } as const;
 
 export const SERVICES: ServiceItem[] = [

@@ -6,7 +6,7 @@ import {
   useTransform,
 } from 'framer-motion';
 import {ArrowRight, Phone} from 'lucide-react';
-import {useRef, useState, type MouseEvent} from 'react';
+import {useEffect, useRef, useState, type MouseEvent} from 'react';
 import {
   ASSETS,
   COMPANY,
@@ -71,6 +71,15 @@ export function HomePage({onNavigate}: HomePageProps) {
 
   const featuredServices = SERVICES.slice(0, 4);
   const featuredProjects = PORTFOLIO_PROJECTS.slice(0, 3);
+
+  // Preload alternate hero tile images so switching tiles is instantaneous.
+  useEffect(() => {
+    HERO_TILES.forEach((tile) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = tile.imageUrl;
+    });
+  }, []);
 
   const frameRef = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(0);
@@ -236,10 +245,13 @@ export function HomePage({onNavigate}: HomePageProps) {
                       src={activeTile.imageUrl}
                       alt={activeTile.imageAlt}
                       referrerPolicy="no-referrer"
+                      loading="eager"
+                      decoding="async"
+                      fetchPriority="high"
                       initial={{opacity: 0, scale: 1.03}}
                       animate={{opacity: 1, scale: 1}}
                       exit={{opacity: 0}}
-                      transition={{duration: 0.35, ease: [0.16, 1, 0.3, 1]}}
+                      transition={{duration: 0.3, ease: [0.16, 1, 0.3, 1]}}
                       className="h-full w-full object-cover object-center"
                     />
                   </AnimatePresence>

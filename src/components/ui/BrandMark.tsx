@@ -24,6 +24,11 @@ export function BrandMark({
           src={ASSETS.logo}
           alt=""
           aria-hidden="true"
+          width={40}
+          height={36}
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
           className="h-full w-full object-contain select-none"
           draggable={false}
         />

@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {Layers} from 'lucide-react';
 
 interface MediaFrameProps {
@@ -7,6 +7,7 @@ interface MediaFrameProps {
   className?: string;
   imgClassName?: string;
   fallbackLabel?: string;
+  priority?: boolean;
 }
 
 export function MediaFrame({
@@ -15,8 +16,21 @@ export function MediaFrame({
   className = '',
   imgClassName = '',
   fallbackLabel,
+  priority = false,
 }: MediaFrameProps) {
   const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    setFailed(false);
+    // Avoid flash if the browser already has this image decoded in cache.
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    } else {
+      setLoaded(false);
+    }
+  }, [src]);
 
   if (!src || failed) {
     return (
@@ -36,12 +50,18 @@ export function MediaFrame({
   return (
     <div className={`relative overflow-hidden bg-slate-800/30 ${className}`}>
       <img
+        ref={imgRef}
         src={src}
         alt={alt}
         referrerPolicy="no-referrer"
-        loading="lazy"
+        loading={priority ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchPriority={priority ? 'high' : 'auto'}
+        onLoad={() => setLoaded(true)}
         onError={() => setFailed(true)}
-        className={`h-full w-full object-cover ${imgClassName}`}
+        className={`h-full w-full object-cover transition-opacity duration-300 ${
+          loaded ? 'opacity-100' : 'opacity-0'
+        } ${imgClassName}`}
       />
     </div>
   );

@@ -1,0 +1,6 @@
+{
+  "name": "COVIDRO",
+  "description": "COVIDRO (M.M.& P. - Comércio e Transformação de Vidro, Lda) — Transformação e comércio de vidro plano, espelhos, acrílicos, box de duche, colocação e soluções arquitetónicas em Tortosendo, Covilhã.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

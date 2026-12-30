@@ -5,7 +5,7 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import {ArrowRight, ClipboardList, Phone} from 'lucide-react';
+import {ArrowRight, Phone} from 'lucide-react';
 import {useRef, useState, type MouseEvent} from 'react';
 import {
   ASSETS,
@@ -264,25 +264,6 @@ export function HomePage({onNavigate}: HomePageProps) {
                   </div>
                 </div>
               </motion.div>
-
-              {/* Floating Quick-Quote Glass Callout */}
-              <button
-                type="button"
-                onClick={() => onNavigate('orcamento')}
-                className="glass-callout hidden sm:flex items-center gap-3 rounded-xl px-4 py-3 text-left absolute top-8 -right-2 lg:-right-4 z-20 cursor-pointer hover:scale-[1.02] transition-transform"
-              >
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/20 text-white border border-white/35 shrink-0">
-                  <ClipboardList className="h-4 w-4" strokeWidth={1.75} />
-                </div>
-                <div className="leading-tight">
-                  <div className="text-xs font-semibold text-white whitespace-nowrap">
-                    Orçamento Rápido
-                  </div>
-                  <div className="text-[11px] text-white/82 whitespace-nowrap">
-                    Fale Connosco
-                  </div>
-                </div>
-              </button>
             </motion.div>
           </div>
         </div>
